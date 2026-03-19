@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 распространённых фразовых глаголов</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f5f7fa 0%, #e9ecf0 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #1e2b37;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 35px 25px;
+            box-shadow: 0 25px 45px -12px rgba(0,20,40,0.35);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        h1 {
+            font-size: 2.7rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            color: #0b1c29;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #2c3f4f;
+            margin-bottom: 40px;
+            border-left: 5px solid #3a7ca5;
+            padding-left: 25px;
+            background: rgba(58, 124, 165, 0.06);
+            border-radius: 0 40px 40px 0;
+            line-height: 1.5;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .stat-badge {
+            background: #1e2b37;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 1rem;
+            box-shadow: 0 8px 14px -6px rgba(0,32,64,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-badge span {
+            background: #3a7ca5;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 30px;
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02), 0 12px 22px -10px rgba(20,40,60,0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            min-width: 900px;
+        }
+
+        th {
+            background: #1e2b37;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.9rem;
+            padding: 20px 16px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-top-left-radius: 24px;
+        }
+        th:last-child {
+            border-top-right-radius: 24px;
+        }
+
+        td {
+            padding: 18px 16px;
+            border-bottom: 1px solid #dbe1e9;
+            vertical-align: top;
+            background-color: white;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .verb-cell {
+            font-weight: 700;
+            color: #0f2a3b;
+            font-size: 1.1rem;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            background-color: #f2f7fd;
+            width: 18%;
+        }
+
+        .translation-cell {
+            font-weight: 500;
+            color: #1b4a6b;
+            width: 25%;
+            background-color: #f9fcff;
+        }
+
+        .example-cell {
+            color: #1f3a4b;
+            font-style: italic;
+            line-height: 1.5;
+            width: 57%;
+            background-color: white;
+        }
+
+        .example-cell strong {
+            font-style: normal;
+            background: #dff0fe;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #0f3850;
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        tr:hover td {
+            background: #f3f9ff;
+            transition: background 0.15s;
+        }
+
+        tr:hover .verb-cell {
+            background: #e3effa;
+        }
+
+        .footer-note {
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #ffffffb3;
+            padding: 18px 28px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+        }
+
+        .tip {
+            background: #eaf3fa;
+            padding: 12px 25px;
+            border-radius: 40px;
+            color: #103247;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tip-icon {
+            background: #3a7ca5;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px 15px; }
+            h1 { font-size: 2rem; }
+            .subhead { font-size: 1rem; }
+            .footer-note { flex-direction: column; align-items: stretch; text-align: center; }
+        }
+
+        /* простая навигация */
+        .glossary-letter {
+            display: inline-block;
+            margin: 10px 3px 5px 3px;
+        }
+        .glossary-link {
+            color: #1e2b37;
+            text-decoration: none;
+            font-weight: 600;
+            background: #fff;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid #a0b8cc;
+        }
+        .glossary-link:hover {
+            background: #1e2b37;
+            color: white;
+            border-color: #1e2b37;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        📘 100 фразовых глаголов
+        <span style="font-size: 1.2rem; background: #c4d9e9; padding: 5px 18px; border-radius: 60px; font-weight: 500;">must-know</span>
+    </h1>
+    <div class="subhead">
+        Самые частотные глаголы с предлогами — учите по примерам, чтобы говорить естественно
+    </div>
+
+    <div class="stats">
+        <div class="stat-badge">📌 полный список <span>100</span></div>
+        <div class="stat-badge">✏️ с переводом и примером</div>
+    </div>
+
+    <!-- быстрая навигация по алфавиту -->
+    <div style="margin-bottom: 25px; display: flex; flex-wrap: wrap; gap: 8px;">
+        <span style="font-weight: 600; color: #1e3a4f; padding-top: 5px;">К оглавлению:</span>
+        <span class="glossary-letter"><a class="glossary-link" href="#A">A</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#B">B</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#C">C</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#D">D</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#E">E</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#F">F</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#G">G</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#H">H</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#K">K</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#L">L</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#M">M</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#P">P</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#R">R</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#S">S</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#T">T</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#U">U</a></span>
+        <span class="glossary-letter"><a class="glossary-link" href="#W">W</a></span>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Фразовый глагол</th>
+                    <th>Перевод</th>
+                    <th>Пример</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- данные сгенерированы на основе списка 100 фразовых глаголов -->
+                <tr id="A"><td class="verb-cell">act up</td><td class="translation-cell">плохо себя вести, барахлить</td><td class="example-cell"><strong>My computer is</strong> acting up again.</td></tr>
+                <tr><td class="verb-cell">add up</td><td class="translation-cell">соответствовать логике; складывать</td><td class="example-cell"><strong>His story just</strong> doesn't add up.</td></tr>
+                <tr><td class="verb-cell">ask around</td><td class="translation-cell">спрашивать у разных людей</td><td class="example-cell"><strong>I'll</strong> ask around <strong>and see if anyone can help.</strong></td></tr>
+                <tr id="B"><td class="verb-cell">back down</td><td class="translation-cell">отступить, уступить</td><td class="example-cell"><strong>He refused to</strong> back down <strong>from his position.</strong></td></tr>
+                <tr><td class="verb-cell">back up</td><td class="translation-cell">поддерживать; сделать копию</td><td class="example-cell"><strong>The police</strong> backed up <strong>his claim.</strong></td></tr>
+                <tr><td class="verb-cell">be after</td><td class="translation-cell">хотеть, добиваться</td><td class="example-cell"><strong>What are you</strong> after?</td></tr>
+                <tr><td class="verb-cell">be into</td><td class="translation-cell">увлекаться</td><td class="example-cell"><strong>She's really</strong> into yoga.</td></tr>
+                <tr><td class="verb-cell">break down</td><td class="translation-cell">сломаться; потерять самообладание</td><td class="example-cell"><strong>The car</strong> broke down <strong>on the way to work.</strong></td></tr>
+                <tr><td class="verb-cell">break in</td><td class="translation-cell">вломиться</td><td class="example-cell"><strong>Someone</strong> broke in <strong>last night and stole the TV.</strong></td></tr>
+                <tr><td class="verb-cell">break out</td><td class="translation-cell">вспыхнуть (война); сбежать</td><td class="example-cell"><strong>A fire</strong> broke out <strong>in the hotel kitchen.</strong></td></tr>
+                <tr><td class="verb-cell">break up</td><td class="translation-cell">расстаться; разбить на части</td><td class="example-cell"><strong>They</strong> broke up <strong>after dating for two years.</strong></td></tr>
+                <tr><td class="verb-cell">bring about</td><td class="translation-cell">вызывать, стать причиной</td><td class="example-cell"><strong>The crisis was</strong> brought about <strong>by many factors.</strong></td></tr>
+                <tr><td class="verb-cell">bring back</td><td class="translation-cell">вернуть; напомнить</td><td class="example-cell"><strong>These photos</strong> bring back <strong>happy memories.</strong></td></tr>
+                <tr><td class="verb-cell">bring up</td><td class="translation-cell">воспитывать; поднять тему</td><td class="example-cell"><strong>She was</strong> brought up <strong>by her grandparents.</strong></td></tr>
+                <tr><td class="verb-cell">brush up on</td><td class="translation-cell">освежить (знания)</td><td class="example-cell"><strong>I need to</strong> brush up on <strong>my Spanish before the trip.</strong></td></tr>
+                <tr><td class="verb-cell">bump into</td><td class="translation-cell">случайно встретить</td><td class="example-cell"><strong>I</strong> bumped into <strong>an old friend at the supermarket.</strong></td></tr>
+                <tr id="C"><td class="verb-cell">call back</td><td class="translation-cell">перезвонить</td><td class="example-cell"><strong>Can I</strong> call you back?</td></tr>
+                <tr><td class="verb-cell">call off</td><td class="translation-cell">отменить</td><td class="example-cell"><strong>They had to</strong> call off <strong>the meeting.</strong></td></tr>
+                <tr><td class="verb-cell">calm down</td><td class="translation-cell">успокаиваться</td><td class="example-cell"><strong></strong>Calm down <strong>and tell me what happened.</strong></td></tr>
+                <tr><td class="verb-cell">carry on</td><td class="translation-cell">продолжать</td><td class="example-cell"><strong></strong>Carry on <strong>with your work.</strong></td></tr>
+                <tr><td class="verb-cell">catch up</td><td class="translation-cell">догнать, наверстать</td><td class="example-cell"><strong>I have a lot of work to</strong> catch up on.</td></tr>
+                <tr><td class="verb-cell">check in</td><td class="translation-cell">зарегистрироваться (в отеле)</td><td class="example-cell"><strong>We need to</strong> check in <strong>at least two hours before.</strong></td></tr>
+                <tr><td class="verb-cell">check out</td><td class="translation-cell">выписаться; взглянуть</td><td class="example-cell"><strong>Let's</strong> check out <strong>that new restaurant.</strong></td></tr>
+                <tr><td class="verb-cell">cheer up</td><td class="translation-cell">ободрить, взбодриться</td><td class="example-cell"><strong>I brought you some flowers to</strong> cheer you up.</td></tr>
+                <tr><td class="verb-cell">chill out</td><td class="translation-cell">расслабиться</td><td class="example-cell"><strong>I'm just going to</strong> chill out <strong>at home this weekend.</strong></td></tr>
+                <tr><td class="verb-cell">clean up</td><td class="translation-cell">убирать</td><td class="example-cell"><strong>We need to</strong> clean up <strong>this mess.</strong></td></tr>
+                <tr><td class="verb-cell">come across</td><td class="translation-cell">наткнуться; производить впечатление</td><td class="example-cell"><strong>I</strong> came across <strong>an interesting article yesterday.</strong></td></tr>
+                <tr><td class="verb-cell">come back</td><td class="translation-cell">возвращаться</td><td class="example-cell"><strong>He's</strong> coming back <strong>from his trip on Monday.</strong></td></tr>
+                <tr><td class="verb-cell">come up with</td><td class="translation-cell">придумать (идею)</td><td class="example-cell"><strong>We need to</strong> come up with <strong>a solution.</strong></td></tr>
+                <tr><td class="verb-cell">count on</td><td class="translation-cell">рассчитывать на</td><td class="example-cell"><strong>You can always</strong> count on <strong>me.</strong></td></tr>
+                <tr><td class="verb-cell">cut back (on)</td><td class="translation-cell">сократить расходы</td><td class="example-cell"><strong>We need to</strong> cut back on <strong>our expenses.</strong></td></tr>
+                <tr><td class="verb-cell">cut off</td><td class="translation-cell">отрезать, отключить</td><td class="example-cell"><strong>They</strong> cut off <strong>our electricity.</strong></td></tr>
+                <tr id="D"><td class="verb-cell">deal with</td><td class="translation-cell">иметь дело, решать</td><td class="example-cell"><strong>I have a lot of problems to</strong> deal with.</td></tr>
+                <tr><td class="verb-cell">do away with</td><td class="translation-cell">покончить, упразднить</td><td class="example-cell"><strong>We should</strong> do away with <strong>these old rules.</strong></td></tr>
+                <tr><td class="verb-cell">do without</td><td class="translation-cell">обходиться без</td><td class="example-cell"><strong>I can't</strong> do without <strong>my morning coffee.</strong></td></tr>
+                <tr><td class="verb-cell">drop by/in</td><td class="translation-cell">заглянуть в гости</td><td class="example-cell"><strong>Feel free to</strong> drop by <strong>anytime.</strong></td></tr>
+                <tr><td class="verb-cell">drop off</td><td class="translation-cell">подбросить; заснуть</td><td class="example-cell"><strong>I'll</strong> drop you off <strong>at the station.</strong></td></tr>
+                <tr><td class="verb-cell">drop out</td><td class="translation-cell">бросить (учёбу)</td><td class="example-cell"><strong>He</strong> dropped out <strong>of university.</strong></td></tr>
+                <tr id="E"><td class="verb-cell">eat out</td><td class="translation-cell">есть вне дома</td><td class="example-cell"><strong>We like to</strong> eat out <strong>on Fridays.</strong></td></tr>
+                <tr><td class="verb-cell">end up</td><td class="translation-cell">оказаться (в итоге)</td><td class="example-cell"><strong>We</strong> ended up <strong>staying at a small hotel.</strong></td></tr>
+                <tr id="F"><td class="verb-cell">fall apart</td><td class="translation-cell">развалиться; потерять самообладание</td><td class="example-cell"><strong>My old shoes are</strong> falling apart.</td></tr>
+                <tr><td class="verb-cell">fall behind</td><td class="translation-cell">отставать</td><td class="example-cell"><strong>If you miss a class, you'll</strong> fall behind.</td></tr>
+                <tr><td class="verb-cell">figure out</td><td class="translation-cell">понять, разобраться</td><td class="example-cell"><strong>I can't</strong> figure out <strong>how to use this app.</strong></td></tr>
+                <tr><td class="verb-cell">fill in</td><td class="translation-cell">заполнить; ввести в курс дела</td><td class="example-cell"><strong>Please</strong> fill in <strong>this form.</strong></td></tr>
+                <tr><td class="verb-cell">find out</td><td class="translation-cell">узнать, выяснить</td><td class="example-cell"><strong>I need to</strong> find out <strong>what time the train leaves.</strong></td></tr>
+                <tr id="G"><td class="verb-cell">get along (with)</td><td class="translation-cell">ладить</td><td class="example-cell"><strong>Do you</strong> get along with <strong>your colleagues?</strong></td></tr>
+                <tr><td class="verb-cell">get away</td><td class="translation-cell">уехать, сбежать (на отдых)</td><td class="example-cell"><strong>We're hoping to</strong> get away <strong>for a few days.</strong></td></tr>
+                <tr><td class="verb-cell">get back</td><td class="translation-cell">вернуться; получить обратно</td><td class="example-cell"><strong>When did you</strong> get back <strong>from London?</strong></td></tr>
+                <tr><td class="verb-cell">get by</td><td class="translation-cell">перебиваться, обходиться</td><td class="example-cell"><strong>It's hard to</strong> get by <strong>on such a small salary.</strong></td></tr>
+                <tr><td class="verb-cell">get in</td><td class="translation-cell">войти; прибыть (о транспорте)</td><td class="example-cell"><strong>What time does your flight</strong> get in?</td></tr>
+                <tr><td class="verb-cell">get off</td><td class="translation-cell">сойти с транспорта</td><td class="example-cell"><strong>Where do I</strong> get off <strong>the bus?</strong></td></tr>
+                <tr><td class="verb-cell">get on</td><td class="translation-cell">сесть на транспорт</td><td class="example-cell"><strong>He</strong> got on <strong>the train.</strong></td></tr>
+                <tr><td class="verb-cell">get over</td><td class="translation-cell">оправиться (от болезни)</td><td class="example-cell"><strong>It took her months to</strong> get over <strong>the shock.</strong></td></tr>
+                <tr><td class="verb-cell">get through</td><td class="translation-cell">справиться; дозвониться</td><td class="example-cell"><strong>I tried to call, but I couldn't</strong> get through.</td></tr>
+                <tr><td class="verb-cell">get up</td><td class="translation-cell">вставать (с постели)</td><td class="example-cell"><strong>I usually</strong> get up <strong>at 7 am.</strong></td></tr>
+                <tr><td class="verb-cell">give away</td><td class="translation-cell">отдать даром; выдать секрет</td><td class="example-cell"><strong>He</strong> gave away <strong>all his old books.</strong></td></tr>
+                <tr><td class="verb-cell">give back</td><td class="translation-cell">вернуть (вещь)</td><td class="example-cell"><strong>Can you</strong> give me back <strong>my pen?</strong></td></tr>
+                <tr><td class="verb-cell">give in</td><td class="translation-cell">сдаться, уступить</td><td class="example-cell"><strong>I finally</strong> gave in <strong>and let them go.</strong></td></tr>
+                <tr><td class="verb-cell">give up</td><td class="translation-cell">бросить (привычку), сдаться</td><td class="example-cell"><strong>Don't</strong> give up <strong>! You're almost there.</strong></td></tr>
+                <tr><td class="verb-cell">go ahead</td><td class="translation-cell">начинать; происходить</td><td class="example-cell"><strong>"Can I ask?" "</strong>Go ahead<strong>."</strong></td></tr>
+                <tr><td class="verb-cell">go back</td><td class="translation-cell">возвращаться</td><td class="example-cell"><strong>Let's</strong> go back <strong>home.</strong></td></tr>
+                <tr><td class="verb-cell">go off</td><td class="translation-cell">взорваться, сработать; испортиться</td><td class="example-cell"><strong>My alarm clock didn't</strong> go off <strong>this morning.</strong></td></tr>
+                <tr><td class="verb-cell">go on</td><td class="translation-cell">продолжаться, происходить</td><td class="example-cell"><strong>What's</strong> going on <strong>here?</strong></td></tr>
+                <tr><td class="verb-cell">go over</td><td class="translation-cell">проверить, повторить</td><td class="example-cell"><strong>Let's</strong> go over <strong>the plan one more time.</strong></td></tr>
+                <tr><td class="verb-cell">grow up</td><td class="translation-cell">вырастать</td><td class="example-cell"><strong>I want to be a doctor when I</strong> grow up.</td></tr>
+                <tr id="H"><td class="verb-cell">hand in</td><td class="translation-cell">сдать (работу)</td><td class="example-cell"><strong>Please</strong> hand in <strong>your homework by Friday.</strong></td></tr>
+                <tr><td class="verb-cell">hand out</td><td class="translation-cell">раздавать</td><td class="example-cell"><strong>The teacher</strong> handed out <strong>the tests.</strong></td></tr>
+                <tr><td class="verb-cell">hang on</td><td class="translation-cell">подождать; держаться</td><td class="example-cell"><strong></strong>Hang on <strong>a second, I'll get him.</strong></td></tr>
+                <tr><td class="verb-cell">hang out</td><td class="translation-cell">тусоваться</td><td class="example-cell"><strong>We're just</strong> hanging out <strong>at the park.</strong></td></tr>
+                <tr><td class="verb-cell">hang up</td><td class="translation-cell">повесить трубку</td><td class="example-cell"><strong>Don't</strong> hang up<strong>!</strong></td></tr>
+                <tr><td class="verb-cell">hold on</td><td class="translation-cell">подождать; держаться</td><td class="example-cell"><strong></strong>Hold on <strong>tightly!</strong></td></tr>
+                <tr id="K"><td class="verb-cell">keep on</td><td class="translation-cell">продолжать</td><td class="example-cell"><strong>He</strong> kept on <strong>talking for an hour.</strong></td></tr>
+                <tr><td class="verb-cell">keep up (with)</td><td class="translation-cell">успевать, не отставать</td><td class="example-cell"><strong>You're doing great. </strong>Keep it up<strong>!</strong></td></tr>
+                <tr><td class="verb-cell">knock out</td><td class="translation-cell">нокаутировать; утомить</td><td class="example-cell"><strong>The boxer</strong> knocked out <strong>his opponent.</strong></td></tr>
+                <tr id="L"><td class="verb-cell">lay off</td><td class="translation-cell">уволить</td><td class="example-cell"><strong>The company had to</strong> lay off <strong>100 workers.</strong></td></tr>
+                <tr><td class="verb-cell">leave out</td><td class="translation-cell">пропустить, исключить</td><td class="example-cell"><strong>You</strong> left out <strong>the most important detail.</strong></td></tr>
+                <tr><td class="verb-cell">let down</td><td class="translation-cell">подвести, разочаровать</td><td class="example-cell"><strong>I didn't want to</strong> let her down.</td></tr>
+                <tr><td class="verb-cell">look after</td><td class="translation-cell">заботиться, присматривать</td><td class="example-cell"><strong>Who will</strong> look after <strong>the kids?</strong></td></tr>
+                <tr><td class="verb-cell">look for</td><td class="translation-cell">искать</td><td class="example-cell"><strong>I'm</strong> looking for <strong>my keys.</strong></td></tr>
+                <tr><td class="verb-cell">look forward to</td><td class="translation-cell">ждать с нетерпением</td><td class="example-cell"><strong>I'm</strong> looking forward to <strong>the holidays.</strong></td></tr>
+                <tr><td class="verb-cell">look into</td><td class="translation-cell">расследовать, изучить</td><td class="example-cell"><strong>The police are</strong> looking into <strong>the matter.</strong></td></tr>
+                <tr><td class="verb-cell">look out</td><td class="translation-cell">остерегаться</td><td class="example-cell"><strong></strong>Look out<strong>! There's a car coming!</strong></td></tr>
+                <tr><td class="verb-cell">look up</td><td class="translation-cell">искать информацию</td><td class="example-cell"><strong>You can</strong> look up <strong>the word in a dictionary.</strong></td></tr>
+                <tr id="M"><td class="verb-cell">make up</td><td class="translation-cell">выдумать; помириться</td><td class="example-cell"><strong>She</strong> made up <strong>a story about being sick.</strong></td></tr>
+                <tr><td class="verb-cell">move in</td><td class="translation-cell">въехать (в жильё)</td><td class="example-cell"><strong>We're</strong> moving in <strong>next week.</strong></td></tr>
+                <tr><td class="verb-cell">move on</td><td class="translation-cell">двигаться дальше</td><td class="example-cell"><strong>It's time to</strong> move on <strong>and forget the past.</strong></td></tr>
+                <tr id="P"><td class="verb-cell">pass away</td><td class="translation-cell">скончаться</td><td class="example-cell"><strong>Her grandfather</strong> passed away <strong>last year.</strong></td></tr>
+                <tr><td class="verb-cell">pass out</td><td class="translation-cell">потерять сознание</td><td class="example-cell"><strong>Two players</strong> passed out <strong>because of heat.</strong></td></tr>
+                <tr><td class="verb-cell">pay back</td><td class="translation-cell">вернуть долг</td><td class="example-cell"><strong>I'll</strong> pay you back <strong>on Friday.</strong></td></tr>
+                <tr><td class="verb-cell">pick up</td><td class="translation-cell">забрать, поднять, приобрести</td><td class="example-cell"><strong>Can you</strong> pick me up <strong>at the airport?</strong></td></tr>
+                <tr><td class="verb-cell">point out</td><td class="translation-cell">указать, обратить внимание</td><td class="example-cell"><strong>She</strong> pointed out <strong>a mistake in the text.</strong></td></tr>
+                <tr><td class="verb-cell">put away</td><td class="translation-cell">убрать на место</td><td class="example-cell"><strong></strong>Put away <strong>your toys.</strong></td></tr>
+                <tr><td class="verb-cell">put off</td><td class="translation-cell">отложить (на потом)</td><td class="example-cell"><strong>Let's</strong> put off <strong>the meeting until next week.</strong></td></tr>
+                <tr><td class="verb-cell">put on</td><td class="translation-cell">надевать; включать</td><td class="example-cell"><strong></strong>Put on <strong>your jacket. It's cold.</strong></td></tr>
+                <tr><td class="verb-cell">put up with</td><td class="translation-cell">мириться, терпеть</td><td class="example-cell"><strong>I can't</strong> put up with <strong>this noise any longer.</strong></td></tr>
+                <tr id="R"><td class="verb-cell">run into</td><td class="translation-cell">случайно встретить</td><td class="example-cell"><strong>I</strong> ran into <strong>an old friend yesterday.</strong></td></tr>
+                <tr><td class="verb-cell">run out (of)</td><td class="translation-cell">закончиться (о запасах)</td><td class="example-cell"><strong>We've</strong> run out of <strong>milk.</strong></td></tr>
+                <tr id="S"><td class="verb-cell">set up</td><td class="translation-cell">установить, основать</td><td class="example-cell"><strong>They</strong> set up <strong>a new business.</strong></td></tr>
+                <tr><td class="verb-cell">show up</td><td class="translation-cell">появиться, прийти</td><td class="example-cell"><strong>He didn't</strong> show up <strong>for the party.</strong></td></tr>
+                <tr id="T"><td class="verb-cell">take after</td><td class="translation-cell">быть похожим</td><td class="example-cell"><strong>She really</strong> takes after <strong>her mother.</strong></td></tr>
+                <tr><td class="verb-cell">take care of</td><td class="translation-cell">заботиться</td><td class="example-cell"><strong>I need to</strong> take care of <strong>my plants.</strong></td></tr>
+                <tr><td class="verb-cell">take off</td><td class="translation-cell">взлететь; снять (одежду)</td><td class="example-cell"><strong>The plane</strong> took off <strong>an hour late.</strong></td></tr>
+                <tr><td class="verb-cell">take over</td><td class="translation-cell">взять управление</td><td class="example-cell"><strong>Who will</strong> take over <strong>the company?</strong></td></tr>
+                <tr><td class="verb-cell">take part in</td><td class="translation-cell">участвовать</td><td class="example-cell"><strong>She wants to</strong> take part in <strong>the competition.</strong></td></tr>
+                <tr><td class="verb-cell">take place</td><td class="translation-cell">происходить, состояться</td><td class="example-cell"><strong>The meeting will</strong> take place <strong>on Tuesday.</strong></td></tr>
+                <tr><td class="verb-cell">talk about</td><td class="translation-cell">говорить о</td><td class="example-cell"><strong>What are you</strong> talking about?</td></tr>
+                <tr><td class="verb-cell">think about</td><td class="translation-cell">думать о</td><td class="example-cell"><strong>I often</strong> think about <strong>my childhood.</strong></td></tr>
+                <tr><td class="verb-cell">think of</td><td class="translation-cell">думать (мнение)</td><td class="example-cell"><strong>What do you</strong> think of <strong>the new boss?</strong></td></tr>
+                <tr><td class="verb-cell">throw away</td><td class="translation-cell">выбросить</td><td class="example-cell"><strong>Don't</strong> throw away <strong>that box.</strong></td></tr>
+                <tr><td class="verb-cell">try on</td><td class="translation-cell">примерить</td><td class="example-cell"><strong>Can I</strong> try on <strong>these jeans?</strong></td></tr>
+                <tr><td class="verb-cell">turn down</td><td class="translation-cell">отклонить; убавить</td><td class="example-cell"><strong>She</strong> turned down <strong>the job offer.</strong></td></tr>
+                <tr><td class="verb-cell">turn off</td><td class="translation-cell">выключить</td><td class="example-cell"><strong>Please</strong> turn off <strong>the TV.</strong></td></tr>
+                <tr><td class="verb-cell">turn on</td><td class="translation-cell">включить</td><td class="example-cell"><strong>Could you</strong> turn on <strong>the light?</strong></td></tr>
+                <tr><td class="verb-cell">turn up</td><td class="translation-cell">появиться; прибавить звук</td><td class="example-cell"><strong>He</strong> turned up <strong>late, as usual.</strong></td></tr>
+                <tr id="U"><td class="verb-cell">use up</td><td class="translation-cell">израсходовать</td><td class="example-cell"><strong>We've</strong> used up <strong>all the sugar.</strong></td></tr>
+                <tr id="W"><td class="verb-cell">wait for</td><td class="translation-cell">ждать</td><td class="example-cell"><strong>I'll</strong> wait for <strong>you here.</strong></td></tr>
+                <tr><td class="verb-cell">wake up</td><td class="translation-cell">просыпаться, будить</td><td class="example-cell"><strong>What time did you</strong> wake up?</td></tr>
+                <tr><td class="verb-cell">watch out</td><td class="translation-cell">остерегаться</td><td class="example-cell"><strong></strong>Watch out <strong>for pickpockets!</strong></td></tr>
+                <tr><td class="verb-cell">wear out</td><td class="translation-cell">износить; изнурить</td><td class="example-cell"><strong>My shoes are</strong> worn out.</td></tr>
+                <tr><td class="verb-cell">work out</td><td class="translation-cell">тренироваться; решить проблему</td><td class="example-cell"><strong>I</strong> work out <strong>at the gym three times a week.</strong></td></tr>
+                <tr><td class="verb-cell">write down</td><td class="translation-cell">записать</td><td class="example-cell"><strong></strong>Write down <strong>your ideas.</strong></td></tr>
+                <!-- конец списка 100 -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-note">
+        <div class="tip">
+            <span class="tip-icon">💡</span> Совет: учите по примерам, а не списком — так глаголы запоминаются быстрее.
+        </div>
+        <div style="color:#1f3e53;">⭐ 100 самых частотных фразовых глаголов</div>
+    </div>
+</div>
+<!-- лёгкий скролл к якорям -->
+</body>
+</html>
